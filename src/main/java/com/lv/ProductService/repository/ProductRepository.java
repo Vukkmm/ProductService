@@ -35,7 +35,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
                 b.name
             )
             FROM Product p
-            LEFT JOIN Category c
+            INNER JOIN Category c
                 ON p.categoryId = c.id
             LEFT JOIN Brand b
                 ON p.brandId = b.id

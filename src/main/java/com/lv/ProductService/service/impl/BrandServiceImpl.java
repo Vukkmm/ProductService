@@ -27,9 +27,7 @@ public class BrandServiceImpl implements BrandService {
 
         checkExist(null, request.getName(), request.getSlug());
 
-        brand.setName(request.getName());
-        brand.setSlug(request.getSlug());
-        brand.setLogoUrl(request.getLogoUrl());
+        mapRequestToEntity(brand, request);
 
         brandRepository.save(brand);
         return convertResponse(brand);
@@ -43,9 +41,7 @@ public class BrandServiceImpl implements BrandService {
 
         checkExist(id, request.getName(), request.getSlug());
 
-        brand.setName(request.getName());
-        brand.setSlug(request.getSlug());
-        brand.setLogoUrl(request.getLogoUrl());
+        mapRequestToEntity(brand, request);
 
         brandRepository.save(brand);
         return convertResponse(brand);
@@ -67,12 +63,18 @@ public class BrandServiceImpl implements BrandService {
     }
 
     @Override
-    public PageResponse<BrandListResponse> getList(int size, int page, BrandRequest request) {
+    public PageResponse<BrandListResponse>  getList(int size, int page, BrandRequest request) {
         Page<BrandListResponse> responses = brandRepository.search(PageRequest.of(page, size),
                 request.getName(),
                 request.getSlug(),
                 request.getLogoUrl());
         return PageResponse.of(responses.getContent(),responses.getNumberOfElements());
+    }
+
+    private void mapRequestToEntity(Brand brand, BrandRequest request) {
+        brand.setName(request.getName());
+        brand.setSlug(request.getSlug());
+        brand.setLogoUrl(request.getLogoUrl());
     }
 
     private void checkExist(Long id, String name, String slug) {

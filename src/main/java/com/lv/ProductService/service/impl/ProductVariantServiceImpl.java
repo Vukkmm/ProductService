@@ -29,15 +29,7 @@ public class ProductVariantServiceImpl implements ProductVariantService {
         checkExists(null, request.getProductId(), request.getSku());
 
         ProductVariant productVariant = new ProductVariant();
-        productVariant.setProductId(request.getProductId());
-        productVariant.setSize(request.getSize());
-        productVariant.setColor(request.getColor());
-        productVariant.setColorCode(request.getColorCode());
-        productVariant.setSku(request.getSku());
-        productVariant.setPrice(request.getPrice());
-        productVariant.setOriginalPrice(request.getOriginalPrice());
-        productVariant.setStockQuantity(request.getStockQuantity());
-        productVariant.setIsActive(request.getIsActive());
+        mapRequestToEntity(productVariant, request);
 
         productVariantRepository.save(productVariant);
         return convertResponse(productVariant);
@@ -50,15 +42,7 @@ public class ProductVariantServiceImpl implements ProductVariantService {
 
         checkExists(id, request.getProductId(), request.getSku());
 
-        productVariant.setProductId(request.getProductId());
-        productVariant.setSize(request.getSize());
-        productVariant.setColor(request.getColor());
-        productVariant.setColorCode(request.getColorCode());
-        productVariant.setSku(request.getSku());
-        productVariant.setPrice(request.getPrice());
-        productVariant.setOriginalPrice(request.getOriginalPrice());
-        productVariant.setStockQuantity(request.getStockQuantity());
-        productVariant.setIsActive(request.getIsActive());
+        mapRequestToEntity(productVariant, request);
 
         productVariantRepository.save(productVariant);
         return convertResponse(productVariant);
@@ -99,6 +83,18 @@ public class ProductVariantServiceImpl implements ProductVariantService {
                 responses.getContent(),
                 responses.getNumberOfElements()
         );
+    }
+
+    private void mapRequestToEntity(ProductVariant productVariant, ProductVariantRequest request) {
+        productVariant.setProductId(request.getProductId());
+        productVariant.setSize(request.getSize());
+        productVariant.setColor(request.getColor());
+        productVariant.setColorCode(request.getColorCode());
+        productVariant.setSku(request.getSku());
+        productVariant.setPrice(request.getPrice());
+        productVariant.setOriginalPrice(request.getOriginalPrice());
+        productVariant.setStockQuantity(request.getStockQuantity());
+        productVariant.setIsActive(request.getIsActive());
     }
 
 

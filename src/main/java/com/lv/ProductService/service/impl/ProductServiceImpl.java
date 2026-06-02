@@ -34,15 +34,7 @@ public class ProductServiceImpl implements ProductService {
 
         checkExists(null, request.getName(), request.getSlug(), request.getCategoryId(), request.getBrandId());
 
-        product.setName(request.getName());
-        product.setSlug(request.getSlug());
-        product.setDescription(request.getDescription());
-        product.setCategoryId(request.getCategoryId());
-        product.setBrandId(request.getBrandId());
-
-        if(request.getStatus() != null) {
-            product.setStatus(request.getStatus());
-        }
+        mapRequestToEntity(product, request);
 
         productRepository.save(product);
         return convertResponse(product);
@@ -56,14 +48,7 @@ public class ProductServiceImpl implements ProductService {
 
         checkExists(id, request.getName(), request.getSlug(), request.getCategoryId(), request.getBrandId());
 
-        product.setName(request.getName());
-        product.setSlug(request.getSlug());
-        product.setDescription(request.getDescription());
-        product.setCategoryId(request.getCategoryId());
-        product.setBrandId(request.getBrandId());
-        if (request.getStatus() != null) {
-            product.setStatus(request.getStatus());
-        }
+        mapRequestToEntity(product, request);
         product.setUpdatedAt(LocalDateTime.now());
 
         productRepository.save(product);
@@ -99,6 +84,18 @@ public class ProductServiceImpl implements ProductService {
                 request.getCreatedAt(),
                 request.getUpdatedAt());
         return PageResponse.of(responses.getContent(),responses.getNumberOfElements());
+    }
+
+    private void mapRequestToEntity(Product product, ProductRequest request) {
+        product.setName(request.getName());
+        product.setSlug(request.getSlug());
+        product.setDescription(request.getDescription());
+        product.setCategoryId(request.getCategoryId());
+        product.setBrandId(request.getBrandId());
+
+        if (request.getStatus() != null) {
+            product.setStatus(request.getStatus());
+        }
     }
 
     private void checkExists(Long id, String name, String slug, Long categoryId, Long brandId) {

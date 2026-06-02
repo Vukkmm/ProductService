@@ -2,11 +2,8 @@ package com.lv.ProductService.controller;
 
 import com.lv.ProductService.dto.base.PageResponse;
 import com.lv.ProductService.dto.request.BrandRequest;
-import com.lv.ProductService.dto.request.CategoryRequest;
 import com.lv.ProductService.dto.response.BrandListResponse;
 import com.lv.ProductService.dto.response.BrandResponse;
-import com.lv.ProductService.dto.response.CategoryListResponse;
-import com.lv.ProductService.dto.response.CategoryResponse;
 import com.lv.ProductService.service.BrandService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,7 +24,7 @@ public class BrandController {
 
     @PutMapping("/{id}")
     public ResponseEntity<BrandResponse> update(@PathVariable Long id,
-                                                   @RequestBody BrandRequest request) {
+                                                @RequestBody BrandRequest request) {
         BrandResponse response = brandService.update(id, request);
         return ResponseEntity.ok(response);
     }

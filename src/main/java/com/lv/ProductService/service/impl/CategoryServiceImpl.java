@@ -29,16 +29,8 @@ public class CategoryServiceImpl implements CategoryService {
 
         checkExists(null, request.getName(), request.getSlug(), request.getParentId());
 
-        category.setName(request.getName());
-        category.setSlug(request.getSlug());
-        category.setParentId(request.getParentId());
+        mapRequestToEntity(category, request, true);
 
-        if(request.getIsActive() != null) {
-            category.setIsActive(request.getIsActive());
-        }
-        if(request.getSortOrder() != null) {
-            category.setSortOrder(request.getSortOrder());
-        }
         categoryRepository.save(category);
         return convertResponse(category, null);
     }
@@ -51,15 +43,8 @@ public class CategoryServiceImpl implements CategoryService {
 
         checkExists(id, request.getName(), request.getSlug(), null);
 
-        category.setName(request.getName());
-        category.setSlug(request.getSlug());
+        mapRequestToEntity(category, request, false);
 
-        if(request.getIsActive() != null) {
-            category.setIsActive(request.getIsActive());
-        }
-        if(request.getSortOrder() != null) {
-            category.setSortOrder(request.getSortOrder());
-        }
         categoryRepository.save(category);
         return convertResponse(category, null);
     }
@@ -100,6 +85,24 @@ public class CategoryServiceImpl implements CategoryService {
                 request.getIsActive(),
                 request.getSortOrder());
         return PageResponse.of(responses.getContent(),responses.getNumberOfElements());
+    }
+
+    private void mapRequestToEntity(Category category, CategoryRequest request, boolean isCreate) {
+        category.setName(request.getName());
+        category.setSlug(request.getSlug());
+
+        // chỉ create mới set parentId
+        if (isCreate) {
+            category.setParentId(request.getParentId());
+        }
+
+        if (request.getIsActive() != null) {
+            category.setIsActive(request.getIsActive());
+        }
+
+        if (request.getSortOrder() != null) {
+            category.setSortOrder(request.getSortOrder());
+        }
     }
 
     private void checkExists(Long id, String name, String slug, Long parentId) {
